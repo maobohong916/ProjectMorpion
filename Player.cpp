@@ -15,7 +15,8 @@ std::pair<int, int> HumanPlayer::play(const Board& board) {
     int row = -1, col = -1;
 
     while (true) {
-        std::cout << "请输入行号 (0-2) 和列号 (0-2)，用空格分隔：";
+        std::cout << "玩家 " << (mark_ == CellState::X ? 'X' : 'O')
+                  << " - 请输入行号 (0-2) 和列号 (0-2)，用空格分隔：";
 
         if (!(std::cin >> row >> col)) {
             // 输入非数字，清理输入流
