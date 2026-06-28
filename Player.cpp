@@ -1,4 +1,4 @@
-#include "Player.h"
+﻿#include "Player.h"
 #include <iostream>
 #include <limits>
 
@@ -47,8 +47,15 @@ std::pair<int, int> HumanPlayer::play(const Board& board) {
 AIPlayer::AIPlayer(CellState mark) : Player(mark) {}
 
 std::pair<int, int> AIPlayer::play(const Board& board) {
-    // TODO 3：
     // 简单 AI：从左到右、从上到下寻找第一个空格
+    for (int row = 0; row < BOARD_SIZE; ++row) {
+        for (int col = 0; col < BOARD_SIZE; ++col) {
+            if (board.isEmpty(row, col)) {
+                return { row, col };
+            }
+        }
+    }
 
+    // 防御性编程：棋盘已满时返回无效坐标（理论上不会到达这里）
     return { -1, -1 };
 }

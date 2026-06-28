@@ -19,9 +19,13 @@ void GameController::handleTurn() {
         std::pair<int, int> move;
 
         // 根据当前玩家选择对应的 Player 对象
-        // 注意：AI 模式暂未实现，人机对战时 O 方暂时也用手动输入
         if (game_.getCurrentPlayer() == CellState::X) {
             move = game_.getHumanX().play(game_.getBoard());
+        }
+        else if (game_.getMode() == GameMode::HumanVsAI) {
+            // 人机对战模式：O 方由 AI 自动落子
+            std::cout << "AI 正在思考...\n";
+            move = game_.getAIPlayer().play(game_.getBoard());
         }
         else {
             move = game_.getHumanO().play(game_.getBoard());
