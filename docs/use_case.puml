@@ -1,0 +1,51 @@
+@startuml 井字棋游戏用例图
+top to bottom direction
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam backgroundColor #FAF6F0
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+
+skinparam actor {
+  BorderColor #8B5E34
+  FontColor #3E2C1C
+  BackgroundColor #FFF8EC
+}
+skinparam usecase {
+  BorderColor #8B5E34
+  FontColor #3E2C1C
+  BackgroundColor #E8C9A0
+  ArrowColor #6B4226
+}
+skinparam rectangle {
+  BorderColor #8B5E34
+  FontColor #3E2C1C
+  BackgroundColor #FAF0E0
+}
+skinparam ArrowFontColor #6B4226
+skinparam ArrowThickness 1.4
+
+actor "玩家1（人类）" as P1
+actor "玩家2（人类/人类）" as P2
+actor "AI 玩家" as AI
+
+rectangle "井字棋游戏系统" {
+  usecase "选择游戏模式" as UC1
+  usecase "落子" as UC2
+  usecase "查看棋盘" as UC3
+  usecase "查看游戏结果" as UC4
+}
+
+P1 --> UC1
+P1 --> UC2
+P1 --> UC3
+P1 --> UC4
+P2 --> UC2
+P2 --> UC3
+P2 --> UC4
+AI --> UC2
+@enduml

@@ -1,0 +1,16 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Generate PDF",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"docs/generate_pdf_v2.js"
+			],
+			"options": {
+				"cwd": "d:\\ruanjiangongcheng\\ProjectMorpion"
+			}
+		}
+	]
+}

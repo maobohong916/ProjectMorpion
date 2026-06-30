@@ -1,0 +1,90 @@
+@startuml 井字棋一回合序列图（双人对战模式）
+skinparam shadowing false
+skinparam roundCorner 8
+skinparam backgroundColor #FAF6F0
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam maxMessageSize 160
+skinparam sequenceMessageAlign center
+
+skinparam sequence {
+  ActorBorderColor #8B5E34
+  ActorFontColor #3E2C1C
+  ActorBackgroundColor #FFF8EC
+  ParticipantBorderColor #8B5E34
+  ParticipantFontColor #3E2C1C
+  ParticipantBackgroundColor #E8C9A0
+  LifeLineBorderColor #8B5E34
+  LifeLineBackgroundColor #FAF0E0
+  ArrowColor #6B4226
+  ArrowFontColor #3E2C1C
+  DividerBorderColor #8B5E34
+  DividerBackgroundColor #F0E6D6
+  DividerFontColor #3E2C1C
+  GroupBorderColor #8B5E34
+  GroupFontColor #3E2C1C
+  GroupBackgroundColor #F0E6D6
+  BoxBorderColor #8B5E34
+  BoxFontColor #3E2C1C
+}
+
+actor "玩家" as User
+participant "main" as Main
+participant "GameController" as Ctrl
+participant "BoardView" as View
+participant "HumanPlayer" as HP
+participant "Game" as Game
+participant "Board" as Board
+
+== 初始化 ==
+Main -> Ctrl : 创建控制器
+Main -> Ctrl : 启动游戏
+
+loop 每回合 [gameOver_ == false]
+  == 显示界面 ==
+  Ctrl -> View : 绘制界面
+  activate View
+  View -> View : 绘制棋盘
+  View -> View : 绘制状态
+  deactivate View
+
+  == 玩家输入 ==
+  Ctrl -> Ctrl : 处理回合
+  Ctrl -> HP : 请求落子
+  activate HP
+  HP --> User : 提示输入坐标
+  User --> HP : 输入 row col
+  HP --> Ctrl : 返回 {row, col}
+  deactivate HP
+
+  == 执行落子 ==
+  Ctrl -> Game : 执行落子
+  activate Game
+
+  Game -> Board : 放置棋子
+  activate Board
+  Board --> Game : true
+  deactivate Board
+
+  Game -> Game : 检查胜负
+  alt 有人获胜
+    Game -> Game : winner_ = mark\ngameOver_ = true
+  else 无人获胜
+    Game -> Board : 检查满盘
+    activate Board
+    Board --> Game : true/false
+    deactivate Board
+    alt 棋盘已满（平局）
+      Game -> Game : draw_ = true\ngameOver_ = true
+    else 棋盘未满
+      Game -> Game : switchPlayer()
+    end
+  end
+
+  Game --> Ctrl : true
+  deactivate Game
+end
+
+== 显示结果 ==
+Ctrl -> View : 显示最终结果
+@enduml

@@ -1,0 +1,137 @@
+@startuml 井字棋MVC类图
+left to right direction
+skinparam shadowing false
+skinparam roundCorner 10
+skinparam backgroundColor #FAF6F0
+skinparam defaultFontName Microsoft YaHei
+skinparam defaultFontSize 13
+skinparam linetype ortho
+skinparam nodesep 50
+skinparam ranksep 80
+
+skinparam class {
+  BackgroundColor #FFF8EC
+  BorderColor #8B5E34
+  FontColor #3E2C1C
+  ArrowColor #8B5E34
+  AttributeFontColor #5A4632
+  HeaderBackgroundColor #E8C9A0
+  StereotypeFontColor #8B5E34
+}
+
+skinparam enum {
+  BackgroundColor #F0E6D6
+  BorderColor #8B5E34
+  FontColor #3E2C1C
+}
+
+skinparam classAttributeIconSize 0
+skinparam ArrowFontColor #6B4226
+skinparam ArrowFontSize 12
+skinparam ArrowThickness 1.4
+skinparam packageStyle rectangle
+
+enum CellState {
+  Empty
+  X
+  O
+}
+
+enum GameMode {
+  HumanVsHuman
+  HumanVsAI
+}
+
+class Board {
+  - grid_ : array<array<CellState,3>,3>
+  + Board()
+  + reset() : void
+  + placeMark(row, col, mark) : bool
+  + getCell(row, col) : CellState
+  + isEmpty(row, col) : bool
+  + isInside(row, col) : bool
+  + isFull() : bool
+}
+
+abstract class Player {
+  # mark_ : CellState
+  + Player(mark : CellState)
+  + getMark() : CellState
+  + {abstract} play(board : const Board&) : pair<int,int>
+}
+
+class HumanPlayer {
+  + HumanPlayer(mark : CellState)
+  + play(board : const Board&) : pair<int,int>
+}
+
+class AIPlayer {
+  + AIPlayer(mark : CellState)
+  + play(board : const Board&) : pair<int,int>
+}
+
+class Game {
+  - mode_ : GameMode
+  - board_ : Board
+  - humanX_ : HumanPlayer
+  - humanO_ : HumanPlayer
+  - aiPlayer_ : AIPlayer
+  - currentPlayer_ : CellState
+  - winner_ : CellState
+  - gameOver_ : bool
+  - draw_ : bool
+  + Game(mode : GameMode)
+  + reset() : void
+  + getBoard() : Board&
+  + getCurrentPlayer() : CellState
+  + getWinner() : CellState
+  + isGameOver() : bool
+  + isDraw() : bool
+  + getMode() : GameMode
+  + getHumanX() : HumanPlayer&
+  + getHumanO() : HumanPlayer&
+  + getAIPlayer() : AIPlayer&
+  + makeMove(row, col) : bool
+  + checkWinner(mark) : bool
+  + switchPlayer() : void
+}
+
+class BoardView {
+  + draw(game : const Game&) : void
+  + drawBoard(board : const Board&) : void
+  + drawStatus(game : const Game&) : void
+  - cellToChar(cell : CellState) : char
+}
+
+class GameController {
+  - game_ : Game
+  - view_ : BoardView
+  + GameController(mode : GameMode)
+  + run() : void
+  - handleTurn() : void
+}
+
+' 继承关系
+Player <|-- HumanPlayer
+Player <|-- AIPlayer
+
+' 组合关系
+Game *-- Board
+Game *-- HumanPlayer : 玩家X
+Game *-- HumanPlayer : 玩家O
+Game *-- AIPlayer : AI玩家
+
+GameController *-- Game
+GameController *-- BoardView
+
+' 依赖关系
+Player ..> Board : 读取棋盘
+BoardView ..> Game : 渲染依赖
+BoardView ..> Board : 读取棋盘
+
+' 使用关系
+Board .. CellState
+Game .. CellState
+Player .. CellState
+Game .. GameMode
+@enduml

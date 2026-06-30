@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>软件工程大作业报告</title>
+<style>
+  /* ===== 全局设置 ===== */
+  @page {
+    size: A4;
+    margin: 30mm 25mm 25mm 25mm;
+  }
+
+  body {
+    font-family: "Microsoft YaHei", "SimSun", sans-serif;
+    font-size: 12pt;
+    line-height: 1.8;
+    color: #000;
+  }
+
+  /* ===== 封面 ===== */
+  .cover-page {
+    page-break-after: always;
+    text-align: center;
+    padding-top: 0;
+  }
+  /* .cover-page .school removed */
+  .cover-page .title {
+    font-size: 28pt;
+    font-weight: bold;
+    color: #000;
+    margin: 0 0 40px 0;
+    line-height: 1.4;
+    padding-top: 160px;
+  }
+  /* .cover-page .subtitle removed */
+  .cover-page .info-table {
+    margin: 40px auto 0 auto;
+    font-size: 14pt;
+    line-height: 2.5;
+    border-collapse: collapse;
+    width: auto;
+  }
+  .cover-page .info-table td {
+    padding: 5px 15px;
+    text-align: center;
+  }
+  .cover-page .info-table .label {
+    font-weight: bold;
+    color: #000;
+    text-align: center;
+  }
+  .cover-page .info-table .value {
+    color: #000;
+    border-bottom: 1px solid #999;
+    min-width: 200px;
+    text-align: center;
+  }
+
+  /* ===== 目录 ===== */
+  .toc-page {
+    page-break-after: always;
+  }
+  .toc-page h2 {
+    text-align: center;
+    font-size: 20pt;
+    color: #000;
+    margin-bottom: 30px;
+  }
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    font-size: 13pt;
+    line-height: 2.2;
+  }
+  .toc-list li {
+    border-bottom: 1px dotted #ccc;
+    padding: 3px 0;
+  }
+  .toc-list li a {
+    text-decoration: none;
+    color: #333;
+  }
+  .toc-list .toc-h1 {
+    font-weight: bold;
+    font-size: 14pt;
+    margin-top: 8px;
+  }
+  .toc-list .toc-h2 {
+    padding-left: 24px;
+    font-size: 12pt;
+  }
+
+  /* ===== 正文 ===== */
+  h1 {
+    font-size: 20pt;
+    color: #000;
+    border-bottom: 2px solid #000;
+    padding-bottom: 6px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+  }
+  h2 {
+    font-size: 16pt;
+    color: #000;
+    margin-top: 18px;
+    margin-bottom: 10px;
+  }
+  h3 {
+    font-size: 13pt;
+    color: #000;
+    margin-top: 14px;
+    margin-bottom: 8px;
+  }
+  h4 {
+    font-size: 12pt;
+    color: #000;
+    margin-top: 15px;
+    margin-bottom: 8px;
+  }
+
+  p { margin: 6px 0; text-indent: 2em; }
+  p.no-indent { text-indent: 0; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 10px 0;
+    font-size: 11pt;
+  }
+  th, td {
+    border: 1px solid #666;
+    padding: 6px 10px;
+    text-align: left;
+  }
+  th {
+    background-color: #ffffff;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  pre {
+    background-color: #f5f5f5;
+    padding: 8px;
+    border-left: 4px solid #000;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 10pt;
+    line-height: 1.4;
+    overflow-x: auto;
+    white-space: pre-wrap;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    background-color: #f0f0f0;
+    padding: 1px 4px;
+    font-size: 10pt;
+  }
+
+  /* ===== 图片 ===== */
+  .figure-container {
+    text-align: center;
+    margin: 12px 0;
+    page-break-inside: avoid;
+  }
+  .figure-container img {
+    max-width: 95%;
+    height: auto;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+  }
+  .figure-caption {
+    text-align: center;
+    font-size: 11pt;
+    color: #000;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  ul, ol { margin: 4px 0; padding-left: 28px; }
+  li { margin: 3px 0; }
+
+  blockquote {
+    background: #f9f9f9;
+    border-left: 4px solid #000;
+    padding: 8px 16px;
+    margin: 10px 0;
+  }
+
+  .page-break { page-break-before: always; }
+
+  strong { color: #1a1a1a; }
+
+  /* ===== 附录 ===== */
+  .appendix-section {
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== 封面 ==================== -->
+<div class="cover-page">
+  <div class="title">基于 MVC 架构的<br>命令行井字棋游戏</div>
+
+  <table class="info-table">
+    <tr><td class="label">姓　　名：</td><td class="value">毛博泓</td></tr>
+    <tr><td class="label">学　　号：</td><td class="value">U202411887</td></tr>
+    <tr><td class="label">班　　级：</td><td class="value">水电2401班</td></tr>
+    <tr><td class="label">课　　程：</td><td class="value">软件工程</td></tr>
+    <tr><td class="label">代码仓库：</td><td class="value">（请自行创建 GitHub 仓库并推送）</td></tr>
+  </table>
+
+</div>
+
+<!-- ==================== 目录 ==================== -->
+<div class="toc-page">
+  <h2>目　录</h2>
+  <ul class="toc-list">
+    <li class="toc-h1"><a href="#s1">1. 需求描述</a></li>
+    <li class="toc-h2"><a href="#s1-1">1.1 功能需求</a></li>
+    <li class="toc-h2"><a href="#s1-2">1.2 非功能需求</a></li>
+
+    <li class="toc-h1"><a href="#s2">2. 系统设计</a></li>
+    <li class="toc-h2"><a href="#s2-1">2.1 MVC 架构概述</a></li>
+    <li class="toc-h2"><a href="#s2-2">2.2 Model 层设计</a></li>
+    <li class="toc-h2"><a href="#s2-3">2.3 View 层设计</a></li>
+    <li class="toc-h2"><a href="#s2-4">2.4 Controller 层设计</a></li>
+
+    <li class="toc-h1"><a href="#s3">3. UML 建模</a></li>
+    <li class="toc-h2"><a href="#s3-1">3.1 用例图</a></li>
+    <li class="toc-h2"><a href="#s3-2">3.2 类图</a></li>
+    <li class="toc-h2"><a href="#s3-3">3.3 序列图</a></li>
+
+    <li class="toc-h1"><a href="#s4">4. 模块划分与类职责</a></li>
+    <li class="toc-h2"><a href="#s4-1">4.1 模块结构</a></li>
+    <li class="toc-h2"><a href="#s4-2">4.2 关键代码说明</a></li>
+
+    <li class="toc-h1"><a href="#s5">5. 运行流程</a></li>
+    <li class="toc-h2"><a href="#s5-1">5.1 程序启动流程</a></li>
+    <li class="toc-h2"><a href="#s5-2">5.2 游戏主循环</a></li>
+
+    <li class="toc-h1"><a href="#s6">6. 运行截图</a></li>
+    <li class="toc-h2"><a href="#s6-1">6.1 双人对战（分胜负）</a></li>
+    <li class="toc-h2"><a href="#s6-2">6.2 双人对战（平局）</a></li>
+    <li class="toc-h2"><a href="#s6-3">6.3 人机对战（分胜负）</a></li>
+
+    <li class="toc-h1"><a href="#s7">7. 项目结构</a></li>
+
+    <li class="toc-h1"><a href="#appendix">附录：编译与运行说明</a></li>
+  </ul>
+</div>
+
+<!-- ==================== 第1章 ==================== -->
+<div class="page-break"></div>
+<h1 id="s1">1. 需求描述</h1>
+
+<p>本项目实现一个基于 <strong>MVC</strong>（Model-View-Controller）架构的命令行井字棋（Morpion / Tic-Tac-Toe）游戏。游戏在 3×3 棋盘上进行，两名玩家轮流落子（X 先手），率先在横向、纵向或对角线上连成三子的一方获胜；棋盘填满且无人获胜则为平局。</p>
+
+<h2 id="s1-1">1.1 功能需求</h2>
+
+<table>
+<tr><th style="width:60px">编号</th><th style="width:120px">功能</th><th>说明</th></tr>
+<tr><td>F1</td><td>双人对战模式</td><td>两名人类玩家在同一台机器上轮流输入坐标落子</td></tr>
+<tr><td>F2</td><td>人机对战模式</td><td>玩家 X 为人类，玩家 O 由 AI 自动选择落子位置</td></tr>
+<tr><td>F3</td><td>命令行输入落子</td><td>玩家通过输入行号（0-2）和列号（0-2）指定落子位置</td></tr>
+<tr><td>F4</td><td>棋盘实时显示</td><td>每回合在控制台绘制当前棋盘状态，附带坐标标注</td></tr>
+<tr><td>F5</td><td>游戏结果判定</td><td>正确判断横向/纵向/对角线三连获胜与平局</td></tr>
+<tr><td>F6</td><td>输入合法性校验</td><td>拒绝越界坐标、已占用格子、非数字输入并提示重新输入</td></tr>
+<tr><td>F7</td><td>游戏模式选择</td><td>启动时菜单选择双人对战或人机对战</td></tr>
+</table>
+
+<h2 id="s1-2">1.2 非功能需求</h2>
+
+<ul>
+  <li><strong>架构要求</strong>：严格遵循 MVC 架构，Model、View、Controller 三层职责明确分离</li>
+  <li><strong>运行环境</strong>：Windows + Visual Studio 2022，使用 MSBuild 编译</li>
+  <li><strong>编码支持</strong>：控制台使用 UTF-8 编码，支持中文界面显示</li>
+  <li><strong>代码规范</strong>：头文件声明处使用中文文档注释，关键逻辑使用行内注释</li>
+</ul>
+
+<!-- ==================== 第2章 ==================== -->
+<div class="page-break"></div>
+<h1 id="s2">2. 系统设计</h1>
+
+<h2 id="s2-1">2.1 MVC 架构概述</h2>
+
+<p>本系统采用经典的 MVC（Model-View-Controller）架构模式，将数据模型、用户界面和控制逻辑三者分离，降低耦合度，提高代码的可维护性和可扩展性。</p>
+
+<p>三层职责划分如下：</p>
+
+<ul>
+  <li><strong>Model（模型）</strong>：负责游戏数据和核心业务逻辑，包括棋盘状态管理（<code>Board</code>）、玩家抽象与具体实现（<code>Player</code> / <code>HumanPlayer</code> / <code>AIPlayer</code>）、游戏规则与流程控制（<code>Game</code>）。Model 层不依赖任何 View 或 Controller 的代码。</li>
+  <li><strong>View（视图）</strong>：负责所有用户界面的呈现，包括棋盘绘制、当前回合提示、游戏结果展示等。View 层通过 const 引用读取 Model 的数据，不修改任何状态。</li>
+  <li><strong>Controller（控制器）</strong>：负责游戏主循环的调度，协调 View 和 Model 之间的交互。Controller 持有 Game 和 BoardView 的实例，在循环中调用 View 显示界面，获取 Player 的输入，再驱动 Game 执行落子逻辑。</li>
+</ul>
+
+<h2 id="s2-2">2.2 Model 层设计</h2>
+
+<p>Model 层包含以下核心类：</p>
+
+<table>
+<tr><th>类</th><th>文件</th><th>职责</th></tr>
+<tr><td><code>CellState</code></td><td><code>Config.h</code></td><td>枚举类型，定义 <code>Empty</code>、<code>X</code>、<code>O</code> 三种格子状态</td></tr>
+<tr><td><code>GameMode</code></td><td><code>Config.h</code></td><td>枚举类型，定义 <code>HumanVsHuman</code>、<code>HumanVsAI</code> 两种游戏模式</td></tr>
+<tr><td><code>Board</code></td><td><code>Board.h/.cpp</code></td><td>管理 3×3 棋盘状态，提供落子、查询、边界检查、满盘判断等接口</td></tr>
+<tr><td><code>Player</code></td><td><code>Player.h/.cpp</code></td><td>抽象基类，定义 <code>play(const Board&amp;)</code> 纯虚接口，存储棋子类型</td></tr>
+<tr><td><code>HumanPlayer</code></td><td><code>Player.h/.cpp</code></td><td>人类玩家子类，从标准输入读取并校验坐标</td></tr>
+<tr><td><code>AIPlayer</code></td><td><code>Player.h/.cpp</code></td><td>AI 玩家子类，顺序扫描棋盘返回第一个空格</td></tr>
+<tr><td><code>Game</code></td><td><code>Game.h/.cpp</code></td><td>游戏核心逻辑，管理 Board 和 Player，负责回合流转、胜负/平局判断</td></tr>
+</table>
+
+<h2 id="s2-3">2.3 View 层设计</h2>
+
+<table>
+<tr><th>类</th><th>文件</th><th>职责</th></tr>
+<tr><td><code>BoardView</code></td><td><code>BoardView.h/.cpp</code></td><td>命令行界面绘制：棋盘（含行列坐标标注）、当前回合提示、游戏结果展示</td></tr>
+</table>
+
+<h2 id="s2-4">2.4 Controller 层设计</h2>
+
+<table>
+<tr><th>类</th><th>文件</th><th>职责</th></tr>
+<tr><td><code>GameController</code></td><td><code>GameController.h/.cpp</code></td><td>游戏主循环控制：View 显示 → Player 输入 → Game 执行落子</td></tr>
+</table>
+
+<!-- ==================== 第3章 ==================== -->
+<div class="page-break"></div>
+<h1 id="s3">3. UML 建模</h1>
+
+<h2 id="s3-1">3.1 用例图</h2>
+
+<div class="figure-container">
+  <img src="file:///D:/ruanjiangongcheng/ProjectMorpion/docs/usecase.png" alt="用例图" style="max-width:75%" />
+  <div class="figure-caption">图 1：井字棋游戏用例图</div>
+</div>
+
+<p><strong>参与者</strong>：玩家1（发起者）、玩家2（对战者）、AI（人机模式下的虚拟对手）。</p>
+<p><strong>用例说明</strong>：</p>
+<ul>
+  <li>「选择游戏模式」—— 仅玩家1在启动时触发，可选择双人对战或人机对战</li>
+  <li>「落子」—— 所有参与者均可触发，AI 在人机模式下自动落子</li>
+  <li>「查看棋盘」—— 玩家1和玩家2均可在任意时刻查看当前棋盘状态</li>
+  <li>「查看游戏结果」—— 游戏结束后自动展示给所有参与者</li>
+</ul>
+
+<h2 id="s3-2">3.2 类图</h2>
+
+<div class="figure-container">
+  <img src="file:///D:/ruanjiangongcheng/ProjectMorpion/docs/class.png" alt="类图" style="max-width:90%" />
+  <div class="figure-caption">图 2：井字棋游戏类图</div>
+</div>
+
+<p><strong>类之间的关系</strong>：</p>
+<ul>
+  <li><strong>组合关系</strong>：<code>Game</code> 拥有 <code>Board</code>（1个）、<code>HumanPlayer</code>（2个）、<code>AIPlayer</code>（1个）；<code>GameController</code> 拥有 <code>Game</code> 和 <code>BoardView</code></li>
+  <li><strong>继承关系</strong>：<code>HumanPlayer</code> 和 <code>AIPlayer</code> 继承自抽象基类 <code>Player</code></li>
+  <li><strong>依赖关系</strong>：<code>Player::play()</code> 依赖 <code>const Board&amp;</code>；<code>BoardView::draw()</code> 依赖 <code>const Game&amp;</code></li>
+</ul>
+
+<h2 id="s3-3">3.3 序列图</h2>
+
+<div class="figure-container">
+  <img src="file:///D:/ruanjiangongcheng/ProjectMorpion/docs/sequence.png" alt="序列图" style="max-width:90%" />
+  <div class="figure-caption">图 3：人类玩家落子一回合的序列图</div>
+</div>
+
+<p><strong>序列图说明</strong>：</p>
+<ol>
+  <li><code>main()</code> 创建 <code>GameController</code> 实例并调用 <code>run()</code> 启动主循环</li>
+  <li>每轮循环中，<code>GameController</code> 调用 <code>BoardView::draw()</code> 渲染当前界面</li>
+  <li><code>handleTurn()</code> 根据当前玩家选择对应的 <code>Player</code> 对象</li>
+  <li><code>HumanPlayer::play()</code> 提示用户输入坐标，验证后返回 <code>{row, col}</code></li>
+  <li><code>Game::makeMove()</code> 依次执行：落子 → 胜负判断 → 平局判断 → 切换玩家</li>
+  <li>游戏结束时 <code>BoardView</code> 渲染最终结果</li>
+</ol>
+
+<!-- ==================== 第4章 ==================== -->
+<div class="page-break"></div>
+<h1 id="s4">4. 模块划分与类职责</h1>
+
+<h2 id="s4-1">4.1 模块结构</h2>
+
+<pre>
+ProjectMorpion/
+├── Config.h                            # 全局常量与枚举定义
+├── Board.h / Board.cpp                 # Model：棋盘状态管理
+├── Player.h / Player.cpp               # Model：玩家抽象基类 + HumanPlayer + AIPlayer
+├── Game.h / Game.cpp                   # Model：游戏核心逻辑
+├── BoardView.h / BoardView.cpp         # View：命令行界面
+├── GameController.h / GameController.cpp # Controller：游戏流程控制
+├── main.cpp                            # 程序入口，模式选择菜单
+├── ProjectMorpion.sln                  # Visual Studio 解决方案文件
+├── ProjectMorpion.vcxproj              # VS 项目文件
+└── docs/                               # 设计文档
+    ├── usecase.puml                     # 用例图 PlantUML 源码
+    ├── class.puml                       # 类图 PlantUML 源码
+    ├── sequence.puml                    # 序列图 PlantUML 源码
+    ├── usecase.png                      # 用例图（已渲染）
+    ├── class.png                        # 类图（已渲染）
+    ├── sequence.png                     # 序列图（已渲染）
+    └── 报告.pdf                         # 本报告
+</pre>
+
+<h2 id="s4-2">4.2 关键代码说明</h2>
+
+<h3>4.2.1 Board 类 —— 棋盘状态管理</h3>
+<p><code>Board</code> 使用 <code>std::array&lt;std::array&lt;CellState, 3&gt;, 3&gt;</code> 存储 3×3 棋盘状态。核心方法：</p>
+<ul>
+  <li><code>placeMark(row, col, mark)</code>：先检查边界和空位，再落子</li>
+  <li><code>isFull()</code>：遍历所有格子，若仍存在 <code>Empty</code> 则返回 false</li>
+  <li><code>isInside(row, col)</code>：边界检查，确保坐标在 [0, 2] 范围内</li>
+</ul>
+
+<h3>4.2.2 Player 继承体系</h3>
+<p>采用模板方法模式：基类 <code>Player</code> 定义 <code>play(const Board&amp;)</code> 纯虚函数：</p>
+<ul>
+  <li><code>HumanPlayer</code>：循环读取 <code>std::cin</code>，进行范围、空位、类型三重校验</li>
+  <li><code>AIPlayer</code>：双层循环扫描棋盘，返回第一个空格的坐标</li>
+</ul>
+
+<h3>4.2.3 Game 类 —— 游戏核心逻辑</h3>
+<p><code>Game::makeMove()</code> 执行顺序：落子 → 胜负判断（8种获胜组合：3行+3列+2对角线）→ 平局判断 → 切换玩家。</p>
+
+<h3>4.2.4 控制流</h3>
+<p><code>GameController::run()</code> 实现游戏主循环，<code>handleTurn()</code> 根据当前玩家和游戏模式分发到不同的 <code>Player</code> 对象。</p>
+
+<!-- ==================== 第5章 ==================== -->
+<div class="page-break"></div>
+<h1 id="s5">5. 运行流程</h1>
+
+<h2 id="s5-1">5.1 程序启动流程</h2>
+
+<ol>
+  <li>程序启动后，设置 Windows 控制台为 UTF-8 编码（<code>SetConsoleOutputCP(CP_UTF8)</code>）</li>
+  <li>显示欢迎界面和模式选择菜单：1. 双人对战 / 2. 人机对战</li>
+  <li>用户输入选择后，程序进行合法性校验（拒绝非数字和 1/2 以外的选项）</li>
+  <li>根据选择创建 <code>GameController</code> 实例，传入对应的 <code>GameMode</code></li>
+  <li>调用 <code>GameController::run()</code> 进入游戏主循环</li>
+</ol>
+
+<h2 id="s5-2">5.2 游戏主循环</h2>
+
+<p>游戏主循环由 <code>GameController::run()</code> 实现，每轮迭代执行以下步骤：</p>
+
+<ol>
+  <li><strong>渲染界面</strong>：调用 <code>BoardView::draw()</code> 绘制棋盘和当前状态</li>
+  <li><strong>获取输入</strong>：根据当前玩家类型调用对应的 <code>Player::play()</code>：
+    <ul>
+      <li>人类玩家：通过 <code>std::cin</code> 读取坐标，进行范围、空位、类型三重校验</li>
+      <li>AI 玩家：自动扫描棋盘，返回第一个空格坐标</li>
+    </ul>
+  </li>
+  <li><strong>执行落子</strong>：调用 <code>Game::makeMove(row, col)</code>，内部依次：
+    <ul>
+      <li><code>Board::placeMark()</code> 在指定位置落子</li>
+      <li><code>checkWinner()</code> 检查是否获胜</li>
+      <li><code>Board::isFull()</code> 检查是否平局</li>
+      <li><code>switchPlayer()</code> 切换当前玩家</li>
+    </ul>
+  </li>
+  <li><strong>循环检测</strong>：若 <code>isGameOver()</code> 为 true 则退出循环</li>
+  <li><strong>展示结果</strong>：渲染最终棋盘和游戏结果（获胜方或平局）</li>
+</ol>
+
+<!-- ==================== 第6章 ==================== -->
+<div class="page-break"></div>
+<h1 id="s6">6. 运行截图</h1>
+
+<h2 id="s6-1">6.1 双人对战（分胜负）</h2>
+<div class="figure-container">
+  <img src="file:///D:/ruanjiangongcheng/ProjectMorpion/双人对战过程图.png" alt="双人对战-过程" />
+  <div class="figure-caption">图 4：双人对战模式运行过程</div>
+</div>
+<div class="figure-container">
+  <img src="file:///D:/ruanjiangongcheng/ProjectMorpion/双人对战结果图-获胜版.png" alt="双人对战-结果" />
+  <div class="figure-caption">图 5：双人对战模式运行结果（X 获胜）</div>
+</div>
+
+<h2 id="s6-2">6.2 双人对战（平局）</h2>
+<div class="figure-container">
+  <img src="file:///D:/ruanjiangongcheng/ProjectMorpion/双人对战结果图-平局版.png" alt="双人对战-平局" />
+  <div class="figure-caption">图 6：双人对战模式运行结果（平局）</div>
+</div>
+
+<h2 id="s6-3">6.3 人机对战（分胜负）</h2>
+<div class="figure-container">
+  <img src="file:///D:/ruanjiangongcheng/ProjectMorpion/人机对战过程图.png" alt="人机对战-过程" />
+  <div class="figure-caption">图 7：人机对战模式运行过程</div>
+</div>
+<div class="figure-container">
+  <img src="file:///D:/ruanjiangongcheng/ProjectMorpion/人机对战结果图.png" alt="人机对战-结果" />
+  <div class="figure-caption">图 8：人机对战模式运行结果（AI 为 O 方）</div>
+</div>
+
+<!-- ==================== 第7章 ==================== -->
+<div class="page-break"></div>
+<h1 id="s7">7. 项目结构</h1>
+
+<p>项目根目录 <code>ProjectMorpion/</code> 包含以下内容：</p>
+
+<pre>
+ProjectMorpion/
+│
+├── Config.h                    # 全局常量（BOARD_SIZE）与枚举（CellState, GameMode）
+├── Board.h / Board.cpp         # Model：棋盘状态管理
+├── Player.h / Player.cpp       # Model：Player 抽象基类 + HumanPlayer + AIPlayer
+├── Game.h / Game.cpp           # Model：游戏核心逻辑
+├── BoardView.h / BoardView.cpp # View：命令行界面
+├── GameController.h/.cpp       # Controller：游戏流程控制
+├── main.cpp                    # 程序入口
+│
+├── ProjectMorpion.sln          # Visual Studio 解决方案
+├── ProjectMorpion.vcxproj      # VS 项目文件
+│
+├── docs/                       # 设计文档目录
+│   ├── usecase.puml / .png     # 用例图源码与渲染图
+│   ├── class.puml / .png       # 类图源码与渲染图
+│   ├── sequence.puml / .png    # 序列图源码与渲染图
+│   └── 报告.pdf                # 本报告
+│
+├── 双人对战过程图.png              # 运行截图
+├── 双人对战结果图-获胜版.png       # 运行截图
+├── 双人对战结果图-平局版.png       # 运行截图
+├── 人机对战过程图.png              # 运行截图
+└── 人机对战结果图.png              # 运行截图
+</pre>
+
+<!-- ==================== 附录 ==================== -->
+<div class="page-break"></div>
+<h1 id="appendix">附录：编译与运行说明</h1>
+
+<h2>编译环境</h2>
+<ul>
+  <li><strong>操作系统</strong>：Windows 10 / 11</li>
+  <li><strong>IDE</strong>：Visual Studio 2022</li>
+  <li><strong>工具集</strong>：MSVC v143</li>
+  <li><strong>C++ 标准</strong>：C++17</li>
+</ul>
+
+<h2>编译步骤</h2>
+<ol>
+  <li>双击 <code>ProjectMorpion.sln</code> 打开解决方案</li>
+  <li>选择 <code>Debug</code> 或 <code>Release</code> 配置</li>
+  <li>按 <code>Ctrl+Shift+B</code> 编译解决方案</li>
+  <li>编译成功后，可执行文件位于 <code>x64\Debug\ProjectMorpion.exe</code></li>
+</ol>
+
+<h2>运行方式</h2>
+<ul>
+  <li>在 Visual Studio 中按 <code>F5</code> 启动调试运行</li>
+  <li>或直接在命令行中运行 <code>x64\Debug\ProjectMorpion.exe</code></li>
+</ul>
+
+<h2>Git 代码仓库</h2>
+<blockquote>
+本项目使用 Git 进行版本控制，仓库地址请咨询项目组成员获取。
+</blockquote>
+
+</body>
+</html>
